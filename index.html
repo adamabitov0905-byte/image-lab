@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Image Lab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="#262b33"/>
+        <rect x="6.5" y="9" width="19" height="14" rx="3.2" fill="none" stroke="#cdd3dc" stroke-width="1.7"/>
+        <circle cx="12.3" cy="13.6" r="1.7" fill="#cdd3dc"/>
+        <path d="M7.8 20.6l4.8-4.4 3.7 3.1 2.6-2.1 4.7 4.3" fill="none" stroke="#cdd3dc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Image Lab</span>
+    </div>
+    <nav class="modes" role="tablist">
+      <button class="mode active" data-mode="single" role="tab">Просмотр</button>
+      <button class="mode" data-mode="compare" role="tab">Сравнение</button>
+    </nav>
+    <div class="spacer"></div>
+    <div class="hint">Перетащите файлы в окно</div>
+  </header>
+
+  <main class="workspace">
+
+    <aside class="panel files-panel">
+      <div class="panel-head">
+        <span>Файлы</span>
+        <span class="count" id="count">0</span>
+      </div>
+      <div class="list" id="fileList"></div>
+      <div class="panel-foot">
+        <button class="btn accent w-full" id="openBtn">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg>
+          Добавить файлы
+        </button>
+      </div>
+    </aside>
+
+    <section class="stage" id="stage">
+      <div class="stage-grid" id="stageGrid">
+        <div class="view" id="viewA">
+          <div class="view-bar">
+            <span class="view-tag">Слева</span>
+            <span class="view-name" id="nameA">файл не выбран</span>
+          </div>
+          <div class="canvas" id="canvasA">
+            <div class="empty">
+              <svg viewBox="0 0 48 48" class="empty-ic"><rect x="7" y="10" width="34" height="28" rx="5"/><circle cx="18" cy="20" r="3.4"/><path d="M10 33l9-9 7 6 5-4 7 7"/></svg>
+              <p>Перетащите изображение сюда<br>или нажмите «Добавить файлы»</p>
+            </div>
+          </div>
+        </div>
+        <div class="view" id="viewB" hidden>
+          <div class="view-bar">
+            <span class="view-tag">Справа</span>
+            <span class="view-name" id="nameB">файл не выбран</span>
+          </div>
+          <div class="canvas" id="canvasB"></div>
+        </div>
+      </div>
+
+      <div class="zoombar">
+        <button class="btn ghost sm" data-zoom="fit" title="Вписать">Вписать</button>
+        <button class="btn ghost sm" data-zoom="one" title="Масштаб 100%">1:1</button>
+        <button class="btn ghost sm" data-zoom="out" title="Уменьшить">−</button>
+        <span class="zoom-val" id="zoomVal">100%</span>
+        <button class="btn ghost sm" data-zoom="in" title="Увеличить">+</button>
+        <span class="divider"></span>
+        <button class="btn ghost sm" id="bgBtn" title="Фон">Шахматка</button>
+        <button class="btn ghost sm" id="syncBtn" title="Общий зум для двух изображений">Синхронно</button>
+      </div>
+    </section>
+
+    <aside class="panel props-panel">
+      <div class="panel-head"><span>Свойства</span></div>
+      <div class="props" id="props">
+        <p class="muted">Выберите файл в списке</p>
+      </div>
+
+      <div class="tools">
+        <div class="tool">
+          <div class="tool-title">Коррекция</div>
+          <label class="slider"><span>Яркость</span><input id="brightness" type="range" min="50" max="170" value="100"><b id="brightnessV">100</b></label>
+          <label class="slider"><span>Контраст</span><input id="contrast" type="range" min="40" max="190" value="100"><b id="contrastV">100</b></label>
+          <label class="slider"><span>Насыщенность</span><input id="saturation" type="range" min="0" max="220" value="100"><b id="saturationV">100</b></label>
+        </div>
+        <div class="tool">
+          <div class="tool-title">GIF</div>
+          <label class="field"><span>Кадров в секунду</span><input id="gifFps" type="number" min="1" max="60" value="10"></label>
+          <button class="btn sm w-full" id="applyFps">Применить FPS</button>
+        </div>
+        <div class="tool">
+          <div class="tool-title">Векторизация</div>
+          <label class="field"><span>Цветов</span>
+            <select id="svgColors">
+              <option>4</option><option selected>8</option><option>16</option><option>32</option>
+            </select>
+          </label>
+          <button class="btn sm w-full" id="toSvg">Фото → SVG</button>
+        </div>
+      </div>
+
+      <div class="panel-foot col">
+        <button class="btn w-full" id="rotBtn">Повернуть 90°</button>
+        <button class="btn w-full" id="flipBtn">Отразить</button>
+        <button class="btn w-full" id="saveBtn">Сохранить PNG</button>
+        <button class="btn w-full" id="gifBtn">Сделать GIF из списка</button>
+        <button class="btn w-full" id="removeBtn">Убрать из списка</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="statusbar">
+    <span id="status">Готово</span>
+    <span class="dims" id="dims"></span>
+  </footer>
+</div>
+
+<div class="dropzone" id="dropzone"><span>Отпустите файлы, чтобы открыть</span></div>
+
+<input type="file" id="filePicker" multiple accept="image/*,.svg" hidden>
+
+<script src="gifenc.global.js?v=6"></script>
+<script src="renderer.js?v=6"></script>
+</body>
+</html>

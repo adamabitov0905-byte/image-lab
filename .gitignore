@@ -1,0 +1,15 @@
+node_modules/
+release/
+dist/
+.cache-electron/
+android/obj/
+android/dex/
+android/gen/
+android/*.apk
+android/*.jks
+*.log
+console.log
+smoke.png
+selftest.txt
+opentest.txt
+preview.png

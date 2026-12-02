@@ -1,0 +1,32 @@
+﻿appId: com.imagelab.app
+productName: Image Lab
+copyright: Image Lab
+directories:
+  output: release
+files:
+  - "**/*"
+  - "!android/**"
+  - "!dist/**"
+  - "!release/**"
+  - "!node_modules/.cache/**"
+  - "!*.log"
+  - "!console.log"
+  - "!selftest.txt"
+  - "!smoke.png"
+  - "!*.jks"
+  - "!.cache-electron/**"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: app.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Image Lab
+  artifactName: ImageLab-Setup-${version}.exe
+  deleteAppDataOnUninstall: false
